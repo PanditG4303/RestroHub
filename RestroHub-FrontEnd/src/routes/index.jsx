@@ -26,6 +26,7 @@ import Website from '@components/admin/marketing/website/Website';
 import QRDisplay from '@components/admin/marketing/qr/QRDisplay';
 import UPILinks from '@components/admin/upi/UPILinks';
 import Profile from '@components/admin/profile/Profile';
+import Subscriptions from '@components/admin/subscriptions/Subscriptions';
 
 const AppRoutes = () => {
   return (
@@ -62,6 +63,7 @@ const AppRoutes = () => {
         <Route path="marketing/qr-display" element={<QRDisplay />} />
         <Route path="upi-links" element={<UPILinks />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="subscriptions" element={<Subscriptions />} />
       </Route>
 
       {/* ========== 404 FALLBACK ========== */}

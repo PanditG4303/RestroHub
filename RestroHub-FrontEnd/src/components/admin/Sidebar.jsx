@@ -14,6 +14,7 @@ import {
   QrCode,
   ChevronsLeft,
   ChevronsRight,
+  Crown,
 } from 'lucide-react';
 import { useAdminTheme } from '@context/AdminThemeContext';
 
@@ -93,6 +94,12 @@ const Sidebar = ({ open, setOpen, collapsed, setCollapsed }) => {
       label: 'Payments',
       items: [
         { type: 'link', name: 'UPI Links', path: '/admin/upi-links', icon: CreditCard },
+      ],
+    },
+    {
+      label: 'Administration',
+      items: [
+        { type: 'link', name: 'Subscriptions', path: '/admin/subscriptions', icon: Crown },
       ],
     },
   ];

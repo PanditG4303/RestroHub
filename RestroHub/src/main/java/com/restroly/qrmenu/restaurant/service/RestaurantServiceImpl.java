@@ -9,6 +9,7 @@ import com.restroly.qrmenu.restaurant.entity.Restaurant;
 import com.restroly.qrmenu.restaurant.mapper.RestaurantMapper;
 import com.restroly.qrmenu.restaurant.repository.RestaurantRepository;
 
+import java.util.List;
 
 import lombok.*;
 
@@ -74,6 +75,18 @@ public class RestaurantServiceImpl implements  RestaurantService{
                 });
 
         return restaurantMapper.toResponseDTO(restaurant);
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public List<RestaurantResponseDTO> getAllRestaurants() {
+        log.debug("Fetching all restaurants");
+        return restaurantRepository.findAll()
+                .stream()
+                .map(restaurantMapper::toResponseDTO)
+                .toList();
     }
 
     /**
