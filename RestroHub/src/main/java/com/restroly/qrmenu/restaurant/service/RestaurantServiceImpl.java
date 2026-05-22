@@ -9,6 +9,8 @@ import com.restroly.qrmenu.restaurant.entity.Restaurant;
 import com.restroly.qrmenu.restaurant.mapper.RestaurantMapper;
 import com.restroly.qrmenu.restaurant.repository.RestaurantRepository;
 
+import java.util.List;
+import java.util.stream.Collectors;
 
 import lombok.*;
 
@@ -27,10 +29,6 @@ public class RestaurantServiceImpl implements  RestaurantService{
     private static final String RESTAURANT_NOT_FOUND_MSG = "RESTAURANT not found with id: %s";
     private static final String RESTAURANT_EXISTS_MSG = "RESTAURANT already exists with name: %s";
 
-    /**
-     * @param requestDTO
-     * @return
-     */
     @Override
     public RestaurantResponseDTO createRestaurant(RestaurantRequestDTO requestDTO) {
         log.info("Creating new restaurant: {}", requestDTO.getName());
@@ -47,10 +45,6 @@ public class RestaurantServiceImpl implements  RestaurantService{
         return restaurantMapper.toResponseDTO(savedRestaurant);
     }
 
-    /**
-     * @param id
-     * @return
-     */
     @Override
     public RestaurantResponseDTO getRestaurantById(Long id) {
         log.debug("Fetching restaurant by id: {}", id);
@@ -59,10 +53,6 @@ public class RestaurantServiceImpl implements  RestaurantService{
         return restaurantMapper.toResponseDTO(restaurant);
     }
 
-    /**
-     * @param name
-     * @return
-     */
     @Override
     public RestaurantResponseDTO getRestaurantByName(String name) {
         log.debug("Fetching restaurant by name: {}", name);
@@ -76,11 +66,15 @@ public class RestaurantServiceImpl implements  RestaurantService{
         return restaurantMapper.toResponseDTO(restaurant);
     }
 
-    /**
-     * @param id
-     * @param updateDTO
-     * @return
-     */
+    @Override
+    public List<RestaurantResponseDTO> getAllRestaurants() {
+        log.debug("Fetching all restaurants");
+        return restaurantRepository.findAll()
+                .stream()
+                .map(restaurantMapper::toResponseDTO)
+                .collect(Collectors.toList());
+    }
+
     @Override
     public RestaurantResponseDTO updateRestaurant(Long id, RestaurantUpdateDTO updateDTO) {
         log.info("Updating restaurant with id: {}", id);
@@ -104,9 +98,6 @@ public class RestaurantServiceImpl implements  RestaurantService{
         return restaurantMapper.toResponseDTO(updatedRestaurant);
     }
 
-    /**
-     * @param id
-     */
     @Override
     public void deleteRestaurant(Long id) {
         log.info("Deleting restaurant with id: {}", id);

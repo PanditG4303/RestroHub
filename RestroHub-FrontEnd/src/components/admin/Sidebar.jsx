@@ -14,6 +14,7 @@ import {
   QrCode,
   ChevronsLeft,
   ChevronsRight,
+  CreditCard as SubscriptionsIcon,
 } from 'lucide-react';
 import { useAdminTheme } from '@context/AdminThemeContext';
 
@@ -68,6 +69,7 @@ const Sidebar = ({ open, setOpen, collapsed, setCollapsed }) => {
     {
       label: 'Management',
       items: [
+        { type: 'link', name: 'Subscriptions', path: '/admin/subscriptions', icon: SubscriptionsIcon },
         {
           type: 'expandable',
           name: 'Store',

@@ -28,6 +28,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 import static com.restroly.qrmenu.common.util.ApiConstants.SECURE_API_VERSION;
 
@@ -68,6 +69,14 @@ public class RestaurantController {
 
         URI location = URI.create("/"+ApiConstants.APP_NAME+SECURE_API_VERSION +"/restaurant/" + response.getRestId());
         return ResponseEntity.created(location).body(response);
+    }
+
+    @GetMapping
+    @PreAuthorize("hasAuthority('SUPER_ADMIN')")
+    @Operation(summary = "Get all restaurants", description = "Lists all restaurants. Requires SUPER_ADMIN role.")
+    public ResponseEntity<List<RestaurantResponseDTO>> getAllRestaurants() {
+        log.debug("REST request to get all restaurants");
+        return ResponseEntity.ok(restaurantService.getAllRestaurants());
     }
 
     @ApiResponses({
